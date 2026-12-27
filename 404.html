@@ -1,0 +1,32 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Pok&eacute;dex</title>
+    <script>
+      (function () {
+        var l = window.location;
+        var hostIsGhProject = /\.github\.io$/i.test(l.hostname);
+        var segs = hostIsGhProject ? 1 : 0;
+        var pathParts = l.pathname.split("/");
+        var base = pathParts.slice(0, 1 + segs).join("/") + "/";
+        var rest = pathParts.slice(1 + segs).join("/");
+        var search = l.search
+          ? "&" + l.search.slice(1).replace(/&/g, "~and~")
+          : "";
+        l.replace(
+          l.protocol +
+            "//" +
+            l.hostname +
+            (l.port ? ":" + l.port : "") +
+            base +
+            "?/" +
+            rest +
+            search +
+            l.hash,
+        );
+      })();
+    </script>
+  </head>
+  <body></body>
+</html>
